@@ -1,0 +1,33 @@
+services:
+  site:
+    build:
+      context: .
+      args:
+        VITE_CONTACT_EMAIL: ${VITE_CONTACT_EMAIL:-}
+    image: flavio-systems:latest
+    container_name: flavio-systems
+    restart: unless-stopped
+    ports:
+      - "${SITE_PORT:-8080}:80"
+
+  # Opcional: HTTPS automático com Caddy, para quando não há outro proxy no servidor.
+  # Ative com: docker compose --profile https up -d
+  caddy:
+    image: caddy:2-alpine
+    container_name: flavio-systems-caddy
+    restart: unless-stopped
+    profiles: ["https"]
+    depends_on:
+      - site
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:
