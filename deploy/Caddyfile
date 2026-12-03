@@ -1,9 +1,0 @@
-# HTTPS automático (Let's Encrypt). Usado só com: docker compose --profile https up -d
-flavio.systems {
-  encode zstd gzip
-  reverse_proxy site:80
-}
-
-www.flavio.systems {
-  redir https://flavio.systems{uri} permanent
-}

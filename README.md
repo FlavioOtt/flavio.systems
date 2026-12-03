@@ -10,30 +10,15 @@ npm install
 npm run dev                  # http://localhost:5173
 ```
 
-## Publicar com Docker
+## Publicar no Dokploy
 
-No servidor, dentro da pasta do projeto:
+1. Crie um serviço **Compose** apontando para este repositório (arquivo `docker-compose.yml`).
+2. Aba **Environment**: `VITE_CONTACT_EMAIL=seu-email`.
+3. Aba **Domains**: adicione `flavio.systems`, serviço `site`, porta **80**, path `/`,
+   HTTPS ligado com certificado Let's Encrypt. Repita para `www.flavio.systems` se quiser.
+4. Clique em **Deploy** de novo. No Compose, o domínio só passa a valer depois de um novo deploy.
 
-```bash
-cp .env.example .env          # preencha VITE_CONTACT_EMAIL (e SITE_PORT, se quiser)
-```
-
-**Opção A: o servidor já tem um proxy** (Nginx, Traefik, Nginx Proxy Manager, Cloudflare Tunnel).
-Suba só o site e aponte o proxy para `http://localhost:8080`:
-
-```bash
-docker compose up -d --build
-```
-
-**Opção B: servidor limpo, sem proxy.** Com o DNS de `flavio.systems` e `www` apontando para o
-IP do servidor e as portas 80 e 443 livres, o Caddy emite o certificado HTTPS sozinho:
-
-```bash
-docker compose --profile https up -d --build
-```
-
-Para atualizar depois de mudar o código: `docker compose up -d --build` (com `--profile https` na opção B).
-O e-mail é embutido no build, então mudar o `.env` também exige `--build`.
+O DNS de `flavio.systems` precisa apontar (registro A) para o IP do servidor do Dokploy.
 
 ## Onde mexer
 
