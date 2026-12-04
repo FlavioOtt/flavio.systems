@@ -1,0 +1,11 @@
+# Compose para o Dokploy: o Traefik do Dokploy cuida do domínio e do HTTPS.
+# Não use container_name nem publique portas: o Dokploy precisa controlar isso.
+services:
+  site:
+    build:
+      context: .
+      args:
+        VITE_CONTACT_EMAIL: ${VITE_CONTACT_EMAIL:-}
+    restart: unless-stopped
+    expose:
+      - "80"
