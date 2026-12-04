@@ -93,6 +93,7 @@ const products = [
     title: 'Envie mensagens de WhatsApp a partir do seu sistema',
     text: 'A WAPI expõe o WhatsApp como uma API: seu sistema faz uma chamada e a mensagem chega no celular do cliente. Serve para confirmações, lembretes, cobranças e bots de atendimento.',
     items: ['Envio de mensagens via API', 'Uso em bots e automações', 'Integração com qualquer linguagem'],
+    url: 'https://flavio.systems/wapi',
     Mock: WapiMock,
   },
   {
@@ -111,6 +112,7 @@ const products = [
     title: 'Feito para a rotina de quem trabalha sozinha',
     text: 'Agendamentos e gestão pensados para nail designers: a cliente escolhe o serviço e o horário livre, e a profissional acompanha a agenda e o dia a dia do negócio.',
     items: ['Agendamento online pela cliente', 'Serviços com tempo e valor', 'Gestão do negócio'],
+    url: 'https://flavio.systems/nail',
     Mock: NailMock,
   },
 ]
@@ -123,7 +125,7 @@ export default function Products() {
         <p>Três SaaS em operação. Telas abaixo são ilustrativas, com dados de exemplo.</p>
       </Reveal>
       <div className="products">
-        {products.map(({ id, name, tag, title, text, items, Mock }, i) => (
+        {products.map(({ id, name, tag, title, text, items, url, Mock }, i) => (
           <article className={`product ${i % 2 ? 'flip' : ''}`} key={id} id={`produto-${id}`}>
             <Reveal className="product-text">
               <p className="product-name">{name} <span>{tag}</span></p>
@@ -134,7 +136,11 @@ export default function Products() {
                   <li key={it}><Icon name="check" size={16} /> {it}</li>
                 ))}
               </ul>
-              <a className="btn btn-ghost btn-sm" href={waLink(`Olá Flavio! Tenho interesse no ${name}.`)} target="_blank" rel="noreferrer">
+              <a
+                className="btn btn-ghost btn-sm"
+                href={url || waLink(`Olá Flavio! Tenho interesse no ${name}.`)}
+                {...(url ? {} : { target: '_blank', rel: 'noreferrer' })}
+              >
                 Quero conhecer o {name} <Icon name="arrow" size={16} />
               </a>
             </Reveal>
